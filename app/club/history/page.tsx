@@ -21,8 +21,34 @@ const leagueFinishes = [
   { season: "2025/26", pos: 3, displayPos: "🥉 3", gp: 18, w: 11, d: 3, l: 4, gf: 46, ga: 28, gd: "+18", pts: 36 },
 ];
 
-const chartPoints = leagueFinishes
-  .map((row, index) => `${35 + index * 56},${25 + (row.pos - 1) * 19}`)
+const earlyLeagueFinishes = [
+  { season: "2000/01", pos: 1, division: "DIV 2", promoted: true },
+  { season: "2001/02", pos: 3, division: "DIV 1", promoted: false },
+  { season: "2002/03", pos: 1, division: "DIV 1", promoted: true },
+  { season: "2003/04", pos: 3, division: "PREMIER", promoted: false },
+  { season: "2004/05", pos: 4, division: "PREMIER", promoted: false },
+  { season: "2005/06", pos: 3, division: "PREMIER", promoted: false },
+  { season: "2006/07", pos: 4, division: "PREMIER", promoted: false },
+  { season: "2007/08", pos: 3, division: "PREMIER", promoted: false },
+];
+
+const chartFinishes = [
+  ...earlyLeagueFinishes,
+  ...leagueFinishes.map((row) => ({
+    season: row.season,
+    pos: row.pos,
+    division: "PREMIER",
+    promoted: false,
+  })),
+];
+
+const chartY = (division: string, position: number) => {
+  const divisionTop = division === "PREMIER" ? 24 : division === "DIV 1" ? 101 : 178;
+  return divisionTop + (position - 1) * 7;
+};
+
+const chartPoints = chartFinishes
+  .map((row, index) => `${88 + index * 45},${chartY(row.division, row.pos)}`)
   .join(" ");
 
 export default function HistoryPage() {
@@ -90,12 +116,12 @@ export default function HistoryPage() {
 
       <section className="recordSection section">
         <div className="recordHeading">
-          <p className="kicker">Premier Division</p>
+          <p className="kicker">The rise to Premier</p>
           <h2>League history.</h2>
           <p>
-            Caledonians first reached the Premier Division in 2003 and has
-            remained there ever since. The records below show every season
-            currently available in the club archive.
+            Caledonians climbed from Division 2 through Division 1 before
+            reaching the Premier Division in 2003. The club has remained in
+            Premier ever since.
           </p>
         </div>
 
@@ -106,23 +132,53 @@ export default function HistoryPage() {
           <div><strong>3</strong><span>Runner-up finishes</span></div>
         </div>
 
-        <div className="leagueChart" aria-label="Chart of Caledonians league finishing positions">
-          <div className="chartScale"><span>1st</span><span>5th</span><span>9th</span></div>
-          <svg viewBox="0 0 970 205" role="img" aria-labelledby="chart-title">
-            <title id="chart-title">League finishing position by season</title>
-            <line x1="35" y1="25" x2="931" y2="25" />
-            <line x1="35" y1="101" x2="931" y2="101" />
-            <line x1="35" y1="177" x2="931" y2="177" />
-            <polyline points={chartPoints} />
-            {leagueFinishes.map((row, index) => (
-              <g key={row.season}>
-                <circle cx={35 + index * 56} cy={25 + (row.pos - 1) * 19} r="5" />
-                {(index % 2 === 0 || index === leagueFinishes.length - 1) && (
-                  <text x={35 + index * 56} y="200" textAnchor="middle">{row.season.slice(2)}</text>
-                )}
-              </g>
-            ))}
-          </svg>
+        <div className="leagueJourney" aria-label="Caledonians league journey and Premier Division finishing positions">
+          <div className="leagueChart" aria-label="Chart of Caledonians Premier Division finishing positions">
+            <svg viewBox="0 0 1200 255" role="img" aria-labelledby="chart-title">
+              <title id="chart-title">Caledonians league journey from Division 2 to the Premier Division</title>
+              <rect className="tierBand tierPremier" x="70" y="8" width="1110" height="78" />
+              <rect className="tierBand tierOne" x="70" y="86" width="1110" height="77" />
+              <rect className="tierBand tierTwo" x="70" y="163" width="1110" height="76" />
+              <line x1="70" y1="86" x2="1180" y2="86" />
+              <line x1="70" y1="163" x2="1180" y2="163" />
+              <text className="tierLabel" x="4" y="48">PREM</text>
+              <text className="tierLabel" x="12" y="126">DIV 1</text>
+              <text className="tierLabel" x="12" y="202">DIV 2</text>
+              <polyline points={chartPoints} />
+              {chartFinishes.map((row, index) => (
+                <g key={row.season}>
+                  <circle
+                    className={
+                      row.season === "2018/19"
+                        ? "championPoint"
+                        : row.promoted
+                          ? "promotionPoint"
+                          : "finishPoint"
+                    }
+                    cx={88 + index * 45}
+                    cy={chartY(row.division, row.pos)}
+                    r={row.promoted || row.season === "2018/19" ? "7" : "5"}
+                  >
+                    <title>{`${row.season}: ${row.division}, ${row.pos}${row.pos === 1 ? "st" : row.pos === 2 ? "nd" : row.pos === 3 ? "rd" : "th"}${row.promoted ? " — promoted" : ""}`}</title>
+                  </circle>
+                  {row.season === "2018/19" && (
+                    <text
+                      className="championTrophy"
+                      x={88 + index * 45}
+                      y={chartY(row.division, row.pos) - 13}
+                      textAnchor="middle"
+                      aria-label="League champions"
+                    >
+                      🏆
+                    </text>
+                  )}
+                  {(index % 2 === 0 || index === chartFinishes.length - 1) && (
+                    <text x={88 + index * 45} y="252" textAnchor="middle">{row.season.slice(2)}</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+          </div>
         </div>
 
         <div className="historyTableWrap">

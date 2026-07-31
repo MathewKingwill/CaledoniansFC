@@ -26,7 +26,7 @@ export default function NewsPage() {
         <a className="newsIndexCard" href="/news/new-website">
           <img src="/home-teams.jpeg" alt="Caledonians FC first team" />
           <div>
-            <span>Club news · July 24, 2026</span>
+            <span>Club news · 31 July 2026</span>
             <h3>Caledonians FC launches its new club website.</h3>
             <p>
               Our new online home brings fixtures, standings, team information,

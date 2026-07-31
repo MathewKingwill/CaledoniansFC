@@ -121,7 +121,7 @@ export default function Home() {
         <div className="squadShowcaseHeading">
           <p className="kicker">First team</p>
           <h2>Meet the squad.</h2>
-          <p>Meet the players representing Caledonians FC in the AMSA Premier Division.</p>
+          <p>Meet the 2026/27 Caledonians FC First Team squad.</p>
         </div>
         <div className="squadPreviewGrid">
           {featuredPlayers.map((player) => (
@@ -193,7 +193,7 @@ export default function Home() {
               <img src="/home-teams.jpeg" alt="Caledonians FC first team" />
             </div>
             <div className="newsFeatureCopy">
-              <span>Club news · July 24, 2026</span>
+              <span>Club news · 31 July 2026</span>
               <h3>Caledonians FC launches its new club website.</h3>
               <p>
                 A new digital home for fixtures, standings, team information,

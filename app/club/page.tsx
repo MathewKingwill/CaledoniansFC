@@ -31,12 +31,10 @@ export default function ClubPage() {
           <h2>About us.</h2>
           <p className="teamIntroCopy">
             Founded in 1995, Caledonians FC has been part of Austin&apos;s
-            grassroots football community for more than 30 years. Caledonians
-            and Austin Blaze combined in 2000.
-          </p>
-          <p className="teamIntroCopy">
-            The club reached the AMSA Premier Division in 2003 and has never
-            been relegated.
+            grassroots football community for more than 30 years. Our goal is
+            to build a sustainable future through sponsorships and donations,
+            helping us keep football affordable and accessible for players
+            across our community.
           </p>
           <a className="textLink" href="/get-involved">Get involved <Arrow /></a>
         </div>

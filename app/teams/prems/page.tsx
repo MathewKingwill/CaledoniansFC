@@ -82,7 +82,12 @@ const rosterGroups: { title: string; players: Player[] }[] = [
       { first: "Theo", last: "Gievns", number: 9 },
       { first: "Sam", last: "Simpson", number: 13 },
       { first: "Jorge", last: "Rocha", number: 7 },
-      { first: "Zack", last: "Wallace", number: 16 },
+      {
+        first: "Zack",
+        last: "Wallace",
+        number: 16,
+        image: "/players/zack-wallace.jpeg",
+      },
     ],
   },
 ];
@@ -107,7 +112,7 @@ export default function PremsPage() {
         <div className="sectionLabel"><p>Prems</p></div>
         <div>
           <p className="kicker">First team football</p>
-          <h2>Representing the badge at the highest level.</h2>
+          <h2>Our First Team.</h2>
           <p className="teamIntroCopy">
             Our First Team competes in the AMSA Premier Division, continuing an
             uninterrupted top-flight run that began in 2003.
