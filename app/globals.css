@@ -1714,6 +1714,8 @@ main, section, div { min-width: 0; }
   object-fit: cover;
   transition: transform .4s ease;
 }
+.posterImage { background: var(--deep-green); }
+.posterImage img { object-fit: contain; }
 .newsFeatureCard:hover .newsFeatureImage img { transform: scale(1.025); }
 .newsFeatureCopy {
   padding: clamp(28px, 4vw, 56px);
@@ -1771,6 +1773,7 @@ main, section, div { min-width: 0; }
   line-height: 1.65;
 }
 .newsIndex { background: #f2f3ef; }
+.newsIndexList { display: grid; gap: 32px; }
 .newsIndexHeading { margin-bottom: 42px; }
 .newsIndexHeading h2 {
   margin-top: 14px;
@@ -1788,6 +1791,10 @@ main, section, div { min-width: 0; }
   height: 100%;
   min-height: 480px;
   object-fit: cover;
+}
+.newsIndexCard.preSeasonCard > img {
+  object-fit: contain;
+  background: var(--deep-green);
 }
 .newsIndexCard > div {
   padding: clamp(34px, 5vw, 70px);
@@ -1828,6 +1835,15 @@ main, section, div { min-width: 0; }
   height: 100%;
   display: block;
   object-fit: cover;
+}
+.newsArticleHero.posterHero {
+  width: min(780px, calc(100% - 36px));
+  height: auto;
+  background: var(--deep-green);
+}
+.newsArticleHero.posterHero img {
+  height: auto;
+  object-fit: contain;
 }
 .newsArticleBody {
   width: min(760px, calc(100% - 36px));

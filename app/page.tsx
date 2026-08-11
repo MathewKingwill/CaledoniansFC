@@ -188,16 +188,19 @@ export default function Home() {
             <p className="kicker">From the club</p>
             <h2>News from Caledonians.</h2>
           </div>
-          <a className="newsFeatureCard" href="/news/new-website">
-            <div className="newsFeatureImage">
-              <img src="/home-teams.jpeg" alt="Caledonians FC first team" />
+          <a className="newsFeatureCard" href="/news/pre-season-2026-27">
+            <div className="newsFeatureImage posterImage">
+              <img
+                src="/preseason-2026-27.png"
+                alt="Caledonians FC 2026/27 pre-season schedule"
+              />
             </div>
             <div className="newsFeatureCopy">
-              <span>Club news · 31 July 2026</span>
-              <h3>Caledonians FC launches its new club website.</h3>
+              <span>First Team · 11 August 2026</span>
+              <h3>Caledonians confirm 2026/27 pre-season schedule.</h3>
               <p>
-                A new digital home for fixtures, standings, team information,
-                club history and the latest news from Caledonians FC.
+                The Callies will face Troncos FC and Tusker ATX before the AMSA
+                Premier Division campaign begins on 13 September.
               </p>
               <strong>Read article <Arrow /></strong>
             </div>

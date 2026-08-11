@@ -1,7 +1,6 @@
 # Caledonians FC Website
 
-The complete Caledonians FC club website, configured for deployment through
-GitHub and Netlify.
+The complete Caledonians FC website, configured for GitHub and Netlify.
 
 ## Run locally
 
@@ -12,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open `http://localhost:3000`.
 
 ## Build
 
@@ -20,16 +19,15 @@ Open `http://localhost:3000` in your browser.
 npm run build
 ```
 
-The static production website is generated in the `out` folder.
+The static production website is generated in `out`.
 
-## Deploy with Netlify
+## Deploy through GitHub and Netlify
 
-1. Upload the contents of this project to the root of your GitHub repository.
-2. Connect the repository to Netlify.
-3. Netlify will read `netlify.toml`, run `npm run build`, and publish `out`.
-4. If an old `@netlify/plugin-nextjs` plugin was manually added to the Netlify
-   project, remove it under **Project configuration → Build plugins**.
+1. Copy the contents of this project into the root of your GitHub repository.
+2. Commit and push the changes.
+3. Netlify reads `netlify.toml`, runs `npm run build`, and publishes `out`.
+4. If `@netlify/plugin-nextjs` was manually added in Netlify, remove it under
+   **Project configuration → Build plugins**.
 
-The repository root must contain `app`, `public`, `package.json`, and
-`netlify.toml`. Do not place the whole project inside another folder in the
-repository.
+The repository root must directly contain `app`, `public`, `package.json`, and
+`netlify.toml`. Do not place the project inside another folder.
