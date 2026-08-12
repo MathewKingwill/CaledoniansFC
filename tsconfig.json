@@ -30,5 +30,16 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "vite.config.ts",
+    "drizzle.config.ts",
+    "build",
+    "db",
+    "drizzle",
+    "worker",
+    "scripts",
+    "tests",
+    "examples"
+  ]
 }
