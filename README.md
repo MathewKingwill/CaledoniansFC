@@ -1,33 +1,49 @@
-# Caledonians FC Website
+# Caledonians FC website
 
-The complete Caledonians FC website, configured for GitHub and Netlify.
+This is the complete source code for the Caledonians FC website, prepared as a
+static Next.js export for Netlify.
+
+## Requirements
+
+- Node.js 22 or later
+- npm
 
 ## Run locally
 
-Install Node.js 22 or newer, then run:
+Open a terminal in this folder and run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Then open `http://localhost:3000`.
 
-## Build
+## Build for Netlify
 
 ```bash
 npm run build
 ```
 
-The static production website is generated in `out`.
+The finished static website is created in the `out` folder.
 
-## Deploy through GitHub and Netlify
+### Netlify drag and drop
 
-1. Copy the contents of this project into the root of your GitHub repository.
-2. Commit and push the changes.
-3. Netlify reads `netlify.toml`, runs `npm run build`, and publishes `out`.
-4. If `@netlify/plugin-nextjs` was manually added in Netlify, remove it under
-   **Project configuration → Build plugins**.
+Upload the generated `out` folder at:
 
-The repository root must directly contain `app`, `public`, `package.json`, and
-`netlify.toml`. Do not place the project inside another folder.
+https://app.netlify.com/drop
+
+### Netlify Git deployment
+
+Push this project to GitHub, import it in Netlify, and use:
+
+- Build command: `npm run build`
+- Publish directory: `out`
+
+## Editing the website
+
+- Pages and components: `app/`
+- Global styling: `app/globals.css`
+- Images and badge files: `public/`
+
+After editing, run `npm run build` again and redeploy the new `out` folder.

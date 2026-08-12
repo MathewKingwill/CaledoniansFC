@@ -1785,6 +1785,7 @@ main, section, div { min-width: 0; }
   grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
   background: white;
   color: var(--ink);
+  overflow: hidden;
 }
 .newsIndexCard > img {
   width: 100%;
@@ -2205,7 +2206,16 @@ main, section, div { min-width: 0; }
   .newsFeatureCard,
   .newsIndexCard { grid-template-columns: 1fr; }
   .newsFeatureImage { min-height: 460px; }
-  .newsIndexCard > img { min-height: 520px; }
+  .newsIndexCard > img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .newsIndexCard.preSeasonCard > img {
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+  }
   .introCopy, .sectionHeading h2, .fixturesContent, .sponsorsContent { margin-top: 48px; }
   .introDetails, .fixturesContent { grid-template-columns: 1fr; }
   .textLink { justify-self: start; }
@@ -2281,8 +2291,16 @@ main, section, div { min-width: 0; }
   .newsFeatureCopy { padding: 28px 22px 34px; }
   .newsHero { min-height: 58svh; padding: 140px 18px 56px; }
   .newsHeroContent h1 { font-size: 4.4rem; }
-  .newsIndexCard > img { min-height: 300px; }
+  .newsIndexCard > img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .newsIndexCard.preSeasonCard > img { aspect-ratio: 4 / 5; }
   .newsIndexCard > div { padding: 30px 22px 38px; }
+  .newsIndexCard h3 {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 1;
+  }
   .newsArticleHeader { padding: 140px 18px 58px; }
   .newsArticleHeader h1 { font-size: clamp(3rem, 14vw, 4.4rem); }
   .newsArticleHeader > p:last-child { font-size: 16px; }
